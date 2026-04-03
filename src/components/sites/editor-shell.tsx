@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { SiteContent } from "@/components/blocks/site-content";
+import { DatasetSourcePanel } from "@/components/sites/dataset-source-panel";
 import {
   createBlockAction,
   createDatasetFromTextSubmitAction,
@@ -30,7 +31,8 @@ const blockTypes = [
 ] as const;
 
 export function EditorShell({ snapshot, selectedPageId }: EditorShellProps) {
-  const { site, pages, blocks, datasets, datasetRows, guestbookEntries } = snapshot;
+  const { site, pages, blocks, datasets, dataSources, datasetRows, guestbookEntries } =
+    snapshot;
 
   if (!site) {
     return null;
@@ -167,6 +169,13 @@ export function EditorShell({ snapshot, selectedPageId }: EditorShellProps) {
                         .map((column) => `${column.label} (${column.type})`)
                         .join(" · ")}
                     </p>
+                    <DatasetSourcePanel
+                      siteId={site.id}
+                      dataset={dataset}
+                      dataSource={dataSources.find(
+                        (dataSource) => dataSource.dataset_id === dataset.id,
+                      )}
+                    />
                   </article>
                 ))
               )}
@@ -371,6 +380,7 @@ export function EditorShell({ snapshot, selectedPageId }: EditorShellProps) {
                 currentPage={activePage}
                 blocks={pageBlocks.filter((block) => block.is_visible)}
                 datasets={datasets}
+                dataSources={dataSources}
                 datasetRows={datasetRows}
                 guestbookEntries={guestbookEntries.filter(
                   (entry) => entry.status === "published",

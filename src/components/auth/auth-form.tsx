@@ -48,7 +48,7 @@ export function AuthForm({
     <div className="w-full max-w-md rounded-[2rem] border border-black/10 bg-white/90 p-8 shadow-[0_24px_80px_rgba(35,31,24,0.12)] backdrop-blur">
       <div className="mb-8 space-y-2">
         <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[var(--muted-ink)]">
-          MiniHome Data Builder
+          PlotRoom
         </p>
         <h1 className="text-3xl font-semibold tracking-tight text-[var(--ink)]">
           {title}

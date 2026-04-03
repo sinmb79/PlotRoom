@@ -25,6 +25,8 @@ The core idea is not "build a page" but "open a personal room where data feels a
   Place profile, intro, links, stat cards, charts, tables, and a guestbook on one page.
 - CSV를 올리거나 직접 데이터를 붙여 넣어 블록과 연결할 수 있습니다.  
   Upload CSV data or paste data manually, then connect it to visual blocks.
+- 공개된 Google Sheets를 연결해 데이터셋을 자동 갱신할 수 있습니다.  
+  Connect a public Google Sheet and keep a dataset in sync automatically.
 - 사이트를 공개/비공개로 전환하고 공개 URL로 배포할 수 있습니다.  
   Publish or unpublish a site and share it with a public URL.
 
@@ -52,6 +54,8 @@ The current scope is intentionally small, but clear.
   Public page rendering
 - 데이터셋 생성과 CSV 업로드  
   Dataset creation and CSV upload
+- Google Sheets 연결, 수동 sync, pause/resume  
+  Google Sheets connection, manual sync, pause/resume
 - 통계 카드, 라인 차트, 바 차트, 데이터 테이블  
   Stat cards, line charts, bar charts, and data tables
 - 익명 방명록과 기본 moderation  
@@ -96,12 +100,16 @@ Use the steps below for your first local run.
    ```env
    NEXT_PUBLIC_SUPABASE_URL=...
    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=...
+   SUPABASE_SERVICE_ROLE_KEY=...
+   CRON_SECRET=...
    ```
 
 4. Supabase 마이그레이션을 적용합니다.  
    Apply the Supabase migration.
 
-   Migration file: [supabase/migrations/20260403143000_initial_schema.sql](/D:/Workspace/Nocode-tool/supabase/migrations/20260403143000_initial_schema.sql)
+   Migration files:
+   [20260403143000_initial_schema.sql](/D:/Workspace/Nocode-tool/supabase/migrations/20260403143000_initial_schema.sql)
+   [20260403183000_add_google_sheet_data_sources.sql](/D:/Workspace/Nocode-tool/supabase/migrations/20260403183000_add_google_sheet_data_sources.sql)
 
 5. 개발 서버를 실행합니다.  
    Start the development server.
@@ -112,6 +120,33 @@ Use the steps below for your first local run.
 
 6. 브라우저에서 `http://localhost:3000`을 엽니다.  
    Open `http://localhost:3000` in your browser.
+
+## Google Sheets Sync
+
+Google Sheets 연동은 dataset을 새로 만드는 기능이 아니라, **기존 dataset을 살아 있게 만드는 기능**입니다.  
+Google Sheets sync does not create a second dataset. It keeps your existing dataset alive.
+
+연결 순서는 이렇습니다.  
+The connection flow is simple.
+
+1. Google Sheets에서 시트를 엽니다.  
+   Open your Google Sheet.
+2. `공유`에서 `링크가 있는 모든 사용자` + `뷰어`로 설정합니다.  
+   Set sharing to `Anyone with the link` + `Viewer`.
+3. PlotRoom 편집기에서 dataset 카드 아래에 URL을 붙여 넣습니다.  
+   Paste the URL under the dataset card inside the PlotRoom editor.
+4. `Connect & Sync`를 누릅니다.  
+   Press `Connect & Sync`.
+5. 연결 후 `Sync now`, `Pause`, `Resume`, `Disconnect`를 사용할 수 있습니다.  
+   After connecting, you can use `Sync now`, `Pause`, `Resume`, and `Disconnect`.
+
+중요한 점도 있습니다.  
+There is one important deployment caveat.
+
+- Vercel Hobby에서는 cron이 하루 1회만 가능하므로, 10분 단위 자동 갱신은 Pro 이상이 더 적합합니다.  
+  On Vercel Hobby, cron jobs run only once per day, so 10-minute polling is better suited to Pro or above.
+- 연결을 끊어도 dataset 자체와 기존 rows는 남습니다.  
+  Disconnecting keeps the dataset and existing rows intact.
 
 ## Your First Room
 
@@ -161,8 +196,8 @@ Deployment is designed around Vercel + Supabase.
    Apply the SQL migration.
 3. Vercel에 이 저장소를 연결합니다.  
    Connect this repository to Vercel.
-4. 환경 변수 두 개를 등록합니다.  
-   Add the two environment variables.
+4. 환경 변수 네 개를 등록합니다.  
+   Add the four environment variables.
 5. 배포 후 로그인, 사이트 생성, 공개 URL 흐름을 확인합니다.  
    After deployment, verify login, site creation, and public URL flow.
 

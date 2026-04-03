@@ -18,12 +18,12 @@ export async function generateMetadata({
 
   if (!snapshot.site) {
     return {
-      title: "MiniHome Data Builder",
+      title: "PlotRoom",
     };
   }
 
   return {
-    title: `${snapshot.site.title} | MiniHome Data Builder`,
+    title: `${snapshot.site.title} | PlotRoom`,
     description: snapshot.site.subtitle || snapshot.site.title,
   };
 }
@@ -44,6 +44,7 @@ export default async function PublicSitePage({ params }: PublicSitePageProps) {
         currentPage={snapshot.currentPage}
         blocks={snapshot.blocks}
         datasets={snapshot.datasets}
+        dataSources={snapshot.dataSources}
         datasetRows={snapshot.datasetRows}
         guestbookEntries={snapshot.guestbookEntries}
         allowGuestbookEntry

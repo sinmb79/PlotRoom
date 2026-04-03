@@ -4,6 +4,7 @@ import type {
   DatasetRecord,
   DatasetRowRecord,
 } from "@/features/blocks/types";
+import type { DataSourceRecord } from "@/features/datasets/types";
 
 export type SiteSummary = {
   id: string;
@@ -37,6 +38,7 @@ export type SiteEditorSnapshot = {
   pages: PageSummary[];
   blocks: BlockRecord[];
   datasets: DatasetRecord[];
+  dataSources: DataSourceRecord[];
   datasetRows: DatasetRowRecord[];
   guestbookEntries: GuestbookEntrySummary[];
   error: { message?: string; code?: string } | null;
@@ -58,7 +60,7 @@ export async function getCurrentUserSites() {
 export async function getSiteEditorSnapshot(siteId: string): Promise<SiteEditorSnapshot> {
   const supabase = await createClient();
 
-  const [siteResult, pagesResult, datasetsResult, guestbookResult] =
+  const [siteResult, pagesResult, datasetsResult, dataSourcesResult, guestbookResult] =
     await Promise.all([
       supabase
         .from("sites")
@@ -73,6 +75,13 @@ export async function getSiteEditorSnapshot(siteId: string): Promise<SiteEditorS
       supabase
         .from("datasets")
         .select("id, site_id, name, schema_json, source_type")
+        .eq("site_id", siteId)
+        .order("created_at", { ascending: true }),
+      supabase
+        .from("data_sources")
+        .select(
+          "id, dataset_id, site_id, provider, source_url, fetch_url, spreadsheet_id, sheet_gid, poll_interval_minutes, sync_status, sync_state, last_fetched_at, last_successful_at, next_fetch_at, last_hash, last_row_count, consecutive_errors, last_error, sync_started_at, created_at, updated_at",
+        )
         .eq("site_id", siteId)
         .order("created_at", { ascending: true }),
       supabase
@@ -116,6 +125,7 @@ export async function getSiteEditorSnapshot(siteId: string): Promise<SiteEditorS
     pages: (pagesResult.data as PageSummary[] | null) ?? [],
     blocks: (blocksResult.data as BlockRecord[] | null) ?? [],
     datasets: (datasetsResult.data as DatasetRecord[] | null) ?? [],
+    dataSources: (dataSourcesResult.data as DataSourceRecord[] | null) ?? [],
     datasetRows: (datasetRowsResult.data as DatasetRowRecord[] | null) ?? [],
     guestbookEntries:
       (guestbookResult.data as GuestbookEntrySummary[] | null) ?? [],
@@ -124,6 +134,7 @@ export async function getSiteEditorSnapshot(siteId: string): Promise<SiteEditorS
       pagesResult.error ??
       blocksResult.error ??
       datasetsResult.error ??
+      dataSourcesResult.error ??
       datasetRowsResult.error ??
       guestbookResult.error,
   };

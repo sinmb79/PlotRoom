@@ -28,7 +28,7 @@ export type DatasetRecord = {
       type: "text" | "number" | "date";
     }>;
   };
-  source_type: "manual" | "csv";
+  source_type: "manual" | "csv" | "google_sheets";
 };
 
 export type DatasetRowRecord = {

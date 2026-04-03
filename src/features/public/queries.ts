@@ -4,6 +4,7 @@ import type {
   DatasetRecord,
   DatasetRowRecord,
 } from "@/features/blocks/types";
+import type { DataSourceRecord } from "@/features/datasets/types";
 import type { GuestbookEntrySummary, PageSummary, SiteSummary } from "@/features/sites/queries";
 
 export type PublicSiteSnapshot = {
@@ -12,6 +13,7 @@ export type PublicSiteSnapshot = {
   currentPage: PageSummary | null;
   blocks: BlockRecord[];
   datasets: DatasetRecord[];
+  dataSources: DataSourceRecord[];
   datasetRows: DatasetRowRecord[];
   guestbookEntries: GuestbookEntrySummary[];
 };
@@ -31,12 +33,13 @@ export async function getPublicSiteSnapshot(
     return {
       site: null,
       pages: [],
-      currentPage: null,
-      blocks: [],
-      datasets: [],
-      datasetRows: [],
-      guestbookEntries: [],
-    };
+        currentPage: null,
+        blocks: [],
+        datasets: [],
+        dataSources: [],
+        datasetRows: [],
+        guestbookEntries: [],
+      };
   }
 
   const { data: pages } = await supabase
@@ -52,7 +55,7 @@ export async function getPublicSiteSnapshot(
     pageList[0] ??
     null;
 
-  const [blocksResult, datasetsResult, guestbookResult] = await Promise.all([
+  const [blocksResult, datasetsResult, dataSourcesResult, guestbookResult] = await Promise.all([
     currentPage
       ? supabase
           .from("blocks")
@@ -64,6 +67,13 @@ export async function getPublicSiteSnapshot(
     supabase
       .from("datasets")
       .select("id, site_id, name, schema_json, source_type")
+      .eq("site_id", site.id)
+      .order("created_at", { ascending: true }),
+    supabase
+      .from("data_sources")
+      .select(
+        "id, dataset_id, site_id, provider, source_url, fetch_url, spreadsheet_id, sheet_gid, poll_interval_minutes, sync_status, sync_state, last_fetched_at, last_successful_at, next_fetch_at, last_hash, last_row_count, consecutive_errors, last_error, sync_started_at, created_at, updated_at",
+      )
       .eq("site_id", site.id)
       .order("created_at", { ascending: true }),
     supabase
@@ -94,6 +104,7 @@ export async function getPublicSiteSnapshot(
     currentPage,
     blocks: (blocksResult.data as BlockRecord[] | null) ?? [],
     datasets: (datasetsResult.data as DatasetRecord[] | null) ?? [],
+    dataSources: (dataSourcesResult.data as DataSourceRecord[] | null) ?? [],
     datasetRows: (datasetRowsResult.data as DatasetRowRecord[] | null) ?? [],
     guestbookEntries:
       (guestbookResult.data as GuestbookEntrySummary[] | null) ?? [],

@@ -7,6 +7,7 @@ import {
   inferChartKeys,
   parseBlockConfig,
 } from "@/features/blocks/config";
+import type { DataSourceRecord } from "@/features/datasets/types";
 import type {
   BlockRecord,
   DatasetRecord,
@@ -20,6 +21,7 @@ type SiteContentProps = {
   currentPage: PageSummary | null;
   blocks: BlockRecord[];
   datasets: DatasetRecord[];
+  dataSources: DataSourceRecord[];
   datasetRows: DatasetRowRecord[];
   guestbookEntries: GuestbookEntrySummary[];
   allowGuestbookEntry?: boolean;
@@ -31,11 +33,15 @@ export function SiteContent({
   currentPage,
   blocks,
   datasets,
+  dataSources,
   datasetRows,
   guestbookEntries,
   allowGuestbookEntry = false,
 }: SiteContentProps) {
   const datasetMap = getDatasetMap(datasets);
+  const dataSourceMap = new Map(
+    dataSources.map((dataSource) => [dataSource.dataset_id, dataSource]),
+  );
 
   return (
     <div className="mx-auto max-w-5xl space-y-8">
@@ -77,6 +83,7 @@ export function SiteContent({
           const datasetId =
             typeof config.datasetId === "string" ? config.datasetId : undefined;
           const dataset = datasetId ? datasetMap.get(datasetId) : undefined;
+          const dataSource = datasetId ? dataSourceMap.get(datasetId) : undefined;
           const rows = getDatasetRows(datasetId, datasetRows);
 
           return (
@@ -88,6 +95,7 @@ export function SiteContent({
                 block,
                 config,
                 dataset,
+                dataSource,
                 rows,
                 guestbookEntries,
                 allowGuestbookEntry,
@@ -105,6 +113,7 @@ function renderBlock({
   block,
   config,
   dataset,
+  dataSource,
   rows,
   guestbookEntries,
   allowGuestbookEntry,
@@ -113,6 +122,7 @@ function renderBlock({
   block: BlockRecord;
   config: Record<string, unknown>;
   dataset?: DatasetRecord;
+  dataSource?: DataSourceRecord;
   rows: DatasetRowRecord[];
   guestbookEntries: GuestbookEntrySummary[];
   allowGuestbookEntry: boolean;
@@ -124,13 +134,22 @@ function renderBlock({
     case "text":
       return <TextBlock title={block.title} config={config} />;
     case "stat_cards":
-      return <StatCardsBlock title={block.title} config={config} dataset={dataset} rows={rows} />;
+      return (
+        <StatCardsBlock
+          title={block.title}
+          config={config}
+          dataset={dataset}
+          dataSource={dataSource}
+          rows={rows}
+        />
+      );
     case "line_chart":
       return (
         <ChartBlock
           title={block.title}
           config={config}
           dataset={dataset}
+          dataSource={dataSource}
           rows={rows}
           variant="line"
         />
@@ -141,12 +160,21 @@ function renderBlock({
           title={block.title}
           config={config}
           dataset={dataset}
+          dataSource={dataSource}
           rows={rows}
           variant="bar"
         />
       );
     case "data_table":
-      return <DataTableBlock title={block.title} config={config} dataset={dataset} rows={rows} />;
+      return (
+        <DataTableBlock
+          title={block.title}
+          config={config}
+          dataset={dataset}
+          dataSource={dataSource}
+          rows={rows}
+        />
+      );
     case "guestbook":
       return (
         <GuestbookBlock
@@ -217,11 +245,13 @@ function StatCardsBlock({
   title,
   config,
   dataset,
+  dataSource,
   rows,
 }: {
   title: string;
   config: Record<string, unknown>;
   dataset?: DatasetRecord;
+  dataSource?: DataSourceRecord;
   rows: DatasetRowRecord[];
 }) {
   const latestRow = rows[rows.length - 1]?.row_json ?? {};
@@ -239,9 +269,7 @@ function StatCardsBlock({
 
   return (
     <div className="space-y-4">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-ink)]">
-        {title}
-      </p>
+      <DataBlockHeader title={title} dataset={dataset} dataSource={dataSource} />
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {items.map((item, index) => {
           const valueKey = String(item.valueKey ?? "");
@@ -271,12 +299,14 @@ function ChartBlock({
   title,
   config,
   dataset,
+  dataSource,
   rows,
   variant,
 }: {
   title: string;
   config: Record<string, unknown>;
   dataset?: DatasetRecord;
+  dataSource?: DataSourceRecord;
   rows: DatasetRowRecord[];
   variant: "line" | "bar";
 }) {
@@ -293,14 +323,7 @@ function ChartBlock({
 
   return (
     <div className="space-y-4">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-ink)]">
-          {title}
-        </p>
-        <p className="mt-2 text-sm text-[var(--muted-ink)]">
-          {dataset?.name ?? "연결된 데이터셋 없음"}
-        </p>
-      </div>
+      <DataBlockHeader title={title} dataset={dataset} dataSource={dataSource} />
       {points.length === 0 ? (
         <EmptyState message="차트를 그릴 데이터가 아직 없습니다." />
       ) : variant === "line" ? (
@@ -316,11 +339,13 @@ function DataTableBlock({
   title,
   config,
   dataset,
+  dataSource,
   rows,
 }: {
   title: string;
   config: Record<string, unknown>;
   dataset?: DatasetRecord;
+  dataSource?: DataSourceRecord;
   rows: DatasetRowRecord[];
 }) {
   const configuredColumns =
@@ -330,14 +355,7 @@ function DataTableBlock({
 
   return (
     <div className="space-y-4">
-      <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-ink)]">
-          {title}
-        </p>
-        <p className="mt-2 text-sm text-[var(--muted-ink)]">
-          {dataset?.name ?? "연결된 데이터셋 없음"}
-        </p>
-      </div>
+      <DataBlockHeader title={title} dataset={dataset} dataSource={dataSource} />
       {rows.length === 0 ? (
         <EmptyState message="테이블에 보여 줄 데이터가 아직 없습니다." />
       ) : (
@@ -563,6 +581,61 @@ function EmptyState({ message }: { message: string }) {
   );
 }
 
+function DataBlockHeader({
+  title,
+  dataset,
+  dataSource,
+}: {
+  title: string;
+  dataset?: DatasetRecord;
+  dataSource?: DataSourceRecord;
+}) {
+  return (
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--muted-ink)]">
+          {title}
+        </p>
+        {dataSource ? <DataSourceBadge dataSource={dataSource} /> : null}
+      </div>
+      <p className="text-sm text-[var(--muted-ink)]">
+        {dataset?.name ?? "연결된 데이터셋 없음"}
+      </p>
+      {dataSource?.last_successful_at ? (
+        <p className="text-xs text-[var(--muted-ink)]">
+          Last synced {formatRelativeTime(dataSource.last_successful_at)}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
+function DataSourceBadge({ dataSource }: { dataSource: DataSourceRecord }) {
+  const label =
+    dataSource.sync_status === "active"
+      ? "Live"
+      : dataSource.sync_status === "paused"
+        ? "Paused"
+        : dataSource.sync_status === "error"
+          ? "Sync error"
+          : "Pending";
+
+  const styles =
+    dataSource.sync_status === "active"
+      ? "bg-[rgba(72,126,85,0.12)] text-[#355127]"
+      : dataSource.sync_status === "paused"
+        ? "bg-[rgba(215,179,84,0.18)] text-[var(--accent-deep)]"
+        : dataSource.sync_status === "error"
+          ? "bg-[var(--warning)]/10 text-[var(--warning)]"
+          : "bg-[var(--panel)] text-[var(--muted-ink)]";
+
+  return (
+    <span className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${styles}`}>
+      {label}
+    </span>
+  );
+}
+
 function formatValue(value: unknown) {
   if (typeof value === "number") {
     return new Intl.NumberFormat("ko-KR").format(value);
@@ -577,4 +650,22 @@ function formatValue(value: unknown) {
   }
 
   return String(value);
+}
+
+function formatRelativeTime(value: string) {
+  const deltaSeconds = Math.round((Date.now() - new Date(value).getTime()) / 1000);
+
+  if (deltaSeconds < 60) {
+    return "방금 전";
+  }
+
+  if (deltaSeconds < 3600) {
+    return `${Math.floor(deltaSeconds / 60)}분 전`;
+  }
+
+  if (deltaSeconds < 86400) {
+    return `${Math.floor(deltaSeconds / 3600)}시간 전`;
+  }
+
+  return new Date(value).toLocaleDateString("ko-KR");
 }
