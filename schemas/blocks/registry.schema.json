@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/registry.schema.json",
+  "title": "Block Registry",
+  "oneOf": [
+    {
+      "$ref": "./profile-header.schema.json"
+    },
+    {
+      "$ref": "./text.schema.json"
+    },
+    {
+      "$ref": "./stat-cards.schema.json"
+    },
+    {
+      "$ref": "./line-chart.schema.json"
+    },
+    {
+      "$ref": "./bar-chart.schema.json"
+    },
+    {
+      "$ref": "./data-table.schema.json"
+    },
+    {
+      "$ref": "./guestbook.schema.json"
+    }
+  ]
+}

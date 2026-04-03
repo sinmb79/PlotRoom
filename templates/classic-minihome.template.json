@@ -1,0 +1,63 @@
+{
+  "templateId": "classic-minihome",
+  "label": "미니홈피 클래식",
+  "description": "상태메시지와 소개글, 방명록이 중심이 되는 가장 감성적인 기본 템플릿입니다.",
+  "themeCode": "classic-home",
+  "site": {
+    "title": "My Mini Room",
+    "subtitle": "작은 기록과 방문 흔적이 머무는 공간"
+  },
+  "pages": [
+    {
+      "title": "Home",
+      "slug": "home",
+      "isHome": true,
+      "blocks": [
+        {
+          "id": "block_profile_01",
+          "type": "profile_header",
+          "title": "프로필",
+          "pageId": "page_home",
+          "sortOrder": 0,
+          "isVisible": true,
+          "config": {
+            "displayName": "My Mini Room",
+            "statusMessage": "오늘의 기분은 천천히, 그러나 분명하게.",
+            "bio": "여기는 자기소개보다 분위기가 먼저 도착하는 방입니다.",
+            "avatarMode": "initials",
+            "showVisitorCounter": true
+          }
+        },
+        {
+          "id": "block_intro_01",
+          "type": "text",
+          "title": "소개",
+          "pageId": "page_home",
+          "sortOrder": 1,
+          "isVisible": true,
+          "config": {
+            "markdown": "안녕하세요. 이 공간은 제 기록, 생각, 작은 변화들을 담아두는 곳입니다.",
+            "variant": "journal",
+            "align": "left"
+          }
+        },
+        {
+          "id": "block_guestbook_01",
+          "type": "guestbook",
+          "title": "방명록",
+          "pageId": "page_home",
+          "sortOrder": 2,
+          "isVisible": true,
+          "config": {
+            "introText": "들렀다면 짧게라도 흔적을 남겨 주세요.",
+            "emptyMessage": "아직 첫 방문자가 없어요.",
+            "pageSize": 8,
+            "showTimestamps": true,
+            "sortDirection": "desc"
+          }
+        }
+      ]
+    }
+  ],
+  "datasets": []
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/data-table.schema.json",
+  "title": "Data Table Block",
+  "allOf": [
+    {
+      "$ref": "./base-block.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "data_table"
+        },
+        "config": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "columns": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "number",
+                      "date"
+                    ]
+                  }
+                },
+                "required": [
+                  "key",
+                  "label",
+                  "type"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "pageSize": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 50
+            },
+            "showSearch": {
+              "type": "boolean"
+            },
+            "showPagination": {
+              "type": "boolean"
+            },
+            "mobileStyle": {
+              "type": "string",
+              "enum": [
+                "cards",
+                "table"
+              ]
+            }
+          },
+          "required": [
+            "datasetId",
+            "columns",
+            "pageSize",
+            "showSearch",
+            "showPagination",
+            "mobileStyle"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  ]
+}

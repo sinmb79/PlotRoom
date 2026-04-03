@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/guestbook.schema.json",
+  "title": "Guestbook Block",
+  "allOf": [
+    {
+      "$ref": "./base-block.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "guestbook"
+        },
+        "config": {
+          "type": "object",
+          "properties": {
+            "introText": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "emptyMessage": {
+              "type": "string",
+              "maxLength": 120
+            },
+            "pageSize": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 20
+            },
+            "showTimestamps": {
+              "type": "boolean"
+            },
+            "sortDirection": {
+              "type": "string",
+              "enum": [
+                "asc",
+                "desc"
+              ]
+            }
+          },
+          "required": [
+            "introText",
+            "emptyMessage",
+            "pageSize",
+            "showTimestamps",
+            "sortDirection"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  ]
+}

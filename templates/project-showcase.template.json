@@ -1,0 +1,193 @@
+{
+  "templateId": "project-showcase",
+  "label": "프로젝트 쇼케이스",
+  "description": "프로젝트 소개, 진행 추이, 변경 기록, 방명록을 함께 보여주는 템플릿입니다.",
+  "themeCode": "project-showcase",
+  "site": {
+    "title": "Project Showcase",
+    "subtitle": "만드는 과정 자체를 공개하는 작은 전시장"
+  },
+  "pages": [
+    {
+      "title": "Home",
+      "slug": "home",
+      "isHome": true,
+      "blocks": [
+        {
+          "id": "block_profile_01",
+          "type": "profile_header",
+          "title": "프로젝트 소개",
+          "pageId": "page_home",
+          "sortOrder": 0,
+          "isVisible": true,
+          "config": {
+            "displayName": "Project Showcase",
+            "statusMessage": "완성보다 과정이 더 많이 말해 줍니다.",
+            "bio": "작업 흐름, 진행률, 변경 기록을 하나의 공개 공간에 묶어 둔 프로젝트 페이지입니다.",
+            "avatarMode": "initials",
+            "showVisitorCounter": true
+          }
+        },
+        {
+          "id": "block_text_01",
+          "type": "text",
+          "title": "프로젝트 메모",
+          "pageId": "page_home",
+          "sortOrder": 1,
+          "isVisible": true,
+          "config": {
+            "markdown": "이 페이지는 진행 상황과 작업 기록을 방문자에게 투명하게 보여주기 위해 설계되었습니다.",
+            "variant": "body",
+            "align": "left"
+          }
+        },
+        {
+          "id": "block_chart_01",
+          "type": "bar_chart",
+          "title": "주차별 진행률",
+          "pageId": "page_home",
+          "sortOrder": 2,
+          "isVisible": true,
+          "config": {
+            "datasetId": "dataset_project_progress",
+            "xKey": "week",
+            "yKeys": [
+              "completion"
+            ],
+            "stacked": false,
+            "showLegend": false,
+            "height": 320,
+            "colorPreset": "amber"
+          }
+        },
+        {
+          "id": "block_table_01",
+          "type": "data_table",
+          "title": "변경 기록",
+          "pageId": "page_home",
+          "sortOrder": 3,
+          "isVisible": true,
+          "config": {
+            "datasetId": "dataset_changelog",
+            "columns": [
+              {
+                "key": "date",
+                "label": "Date",
+                "type": "date"
+              },
+              {
+                "key": "title",
+                "label": "Title",
+                "type": "text"
+              },
+              {
+                "key": "impact",
+                "label": "Impact",
+                "type": "text"
+              }
+            ],
+            "pageSize": 10,
+            "showSearch": true,
+            "showPagination": false,
+            "mobileStyle": "cards"
+          }
+        },
+        {
+          "id": "block_guestbook_01",
+          "type": "guestbook",
+          "title": "방명록",
+          "pageId": "page_home",
+          "sortOrder": 4,
+          "isVisible": true,
+          "config": {
+            "introText": "프로젝트를 보고 든 생각을 남겨 주세요.",
+            "emptyMessage": "아직 남겨진 의견이 없습니다.",
+            "pageSize": 6,
+            "showTimestamps": true,
+            "sortDirection": "desc"
+          }
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "id": "dataset_project_progress",
+      "name": "Project Progress",
+      "sourceType": "manual",
+      "schema": {
+        "columns": [
+          {
+            "key": "week",
+            "label": "Week",
+            "type": "text"
+          },
+          {
+            "key": "completion",
+            "label": "Completion",
+            "type": "number"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "week": "Week 1",
+          "completion": 18
+        },
+        {
+          "week": "Week 2",
+          "completion": 42
+        },
+        {
+          "week": "Week 3",
+          "completion": 68
+        },
+        {
+          "week": "Week 4",
+          "completion": 91
+        }
+      ]
+    },
+    {
+      "id": "dataset_changelog",
+      "name": "Changelog",
+      "sourceType": "manual",
+      "schema": {
+        "columns": [
+          {
+            "key": "date",
+            "label": "Date",
+            "type": "date"
+          },
+          {
+            "key": "title",
+            "label": "Title",
+            "type": "text"
+          },
+          {
+            "key": "impact",
+            "label": "Impact",
+            "type": "text"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "date": "2026-03-07",
+          "title": "Editor shell added",
+          "impact": "초기 편집 흐름이 보이기 시작함"
+        },
+        {
+          "date": "2026-03-16",
+          "title": "Dataset import refined",
+          "impact": "CSV 업로드 안정성이 높아짐"
+        },
+        {
+          "date": "2026-03-28",
+          "title": "Public renderer polished",
+          "impact": "모바일 공개 페이지 품질 향상"
+        }
+      ]
+    }
+  ]
+}

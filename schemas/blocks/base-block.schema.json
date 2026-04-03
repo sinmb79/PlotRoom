@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/base-block.schema.json",
+  "title": "Base Block",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "profile_header",
+        "text",
+        "stat_cards",
+        "line_chart",
+        "bar_chart",
+        "data_table",
+        "guestbook"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "pageId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "sortOrder": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "isVisible": {
+      "type": "boolean"
+    },
+    "config": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "type",
+    "title",
+    "pageId",
+    "sortOrder",
+    "isVisible",
+    "config"
+  ]
+}

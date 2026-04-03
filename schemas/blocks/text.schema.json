@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/text.schema.json",
+  "title": "Text Block",
+  "allOf": [
+    {
+      "$ref": "./base-block.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "text"
+        },
+        "config": {
+          "type": "object",
+          "properties": {
+            "markdown": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000
+            },
+            "variant": {
+              "type": "string",
+              "enum": [
+                "body",
+                "note",
+                "journal"
+              ]
+            },
+            "align": {
+              "type": "string",
+              "enum": [
+                "left",
+                "center"
+              ]
+            }
+          },
+          "required": [
+            "markdown",
+            "variant",
+            "align"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  ]
+}

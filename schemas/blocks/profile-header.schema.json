@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/profile-header.schema.json",
+  "title": "Profile Header Block",
+  "allOf": [
+    {
+      "$ref": "./base-block.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "profile_header"
+        },
+        "config": {
+          "type": "object",
+          "properties": {
+            "displayName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 60
+            },
+            "statusMessage": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "bio": {
+              "type": "string",
+              "maxLength": 280
+            },
+            "avatarUrl": {
+              "type": "string",
+              "maxLength": 500
+            },
+            "avatarMode": {
+              "type": "string",
+              "enum": [
+                "image",
+                "initials"
+              ]
+            },
+            "showVisitorCounter": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "displayName",
+            "statusMessage",
+            "bio",
+            "avatarMode",
+            "showVisitorCounter"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  ]
+}

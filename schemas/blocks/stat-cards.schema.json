@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/stat-cards.schema.json",
+  "title": "Stat Cards Block",
+  "allOf": [
+    {
+      "$ref": "./base-block.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "stat_cards"
+        },
+        "config": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "layout": {
+              "type": "string",
+              "enum": [
+                "grid-2",
+                "grid-4"
+              ]
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 4,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 24
+                  },
+                  "valueKey": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "format": {
+                    "type": "string",
+                    "enum": [
+                      "text",
+                      "number",
+                      "percent",
+                      "currency"
+                    ]
+                  },
+                  "prefix": {
+                    "type": "string",
+                    "maxLength": 8
+                  },
+                  "suffix": {
+                    "type": "string",
+                    "maxLength": 8
+                  },
+                  "decimals": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "label",
+                  "valueKey",
+                  "format"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "datasetId",
+            "layout",
+            "items"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  ]
+}

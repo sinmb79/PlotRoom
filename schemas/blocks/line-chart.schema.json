@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://minihome-data-builder.dev/schemas/blocks/line-chart.schema.json",
+  "title": "Line Chart Block",
+  "allOf": [
+    {
+      "$ref": "./base-block.schema.json"
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "line_chart"
+        },
+        "config": {
+          "type": "object",
+          "properties": {
+            "datasetId": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "xKey": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "yKeys": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "showLegend": {
+              "type": "boolean"
+            },
+            "showGrid": {
+              "type": "boolean"
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 220,
+              "maximum": 520
+            },
+            "colorPreset": {
+              "type": "string",
+              "enum": [
+                "sky",
+                "teal",
+                "amber",
+                "rose"
+              ]
+            }
+          },
+          "required": [
+            "datasetId",
+            "xKey",
+            "yKeys",
+            "showLegend",
+            "showGrid",
+            "height",
+            "colorPreset"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "unevaluatedProperties": false
+    }
+  ]
+}

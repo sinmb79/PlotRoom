@@ -1,0 +1,184 @@
+{
+  "templateId": "data-profile",
+  "label": "데이터 프로필",
+  "description": "KPI 카드와 추세 차트, 읽기 테이블로 자기 데이터를 설명하는 템플릿입니다.",
+  "themeCode": "data-profile",
+  "site": {
+    "title": "Data Profile",
+    "subtitle": "숫자로 설명하는 나의 변화"
+  },
+  "pages": [
+    {
+      "title": "Home",
+      "slug": "home",
+      "isHome": true,
+      "blocks": [
+        {
+          "id": "block_profile_01",
+          "type": "profile_header",
+          "title": "프로필",
+          "pageId": "page_home",
+          "sortOrder": 0,
+          "isVisible": true,
+          "config": {
+            "displayName": "Data Profile",
+            "statusMessage": "감정은 말로 남기고, 변화는 숫자로 남깁니다.",
+            "bio": "작은 루틴과 결과를 공개해 두면, 삶은 조금 더 선명해집니다.",
+            "avatarMode": "initials",
+            "showVisitorCounter": true
+          }
+        },
+        {
+          "id": "block_stats_01",
+          "type": "stat_cards",
+          "title": "이번 달 요약",
+          "pageId": "page_home",
+          "sortOrder": 1,
+          "isVisible": true,
+          "config": {
+            "datasetId": "dataset_monthly_metrics",
+            "layout": "grid-4",
+            "items": [
+              {
+                "label": "Visits",
+                "valueKey": "visits",
+                "format": "number"
+              },
+              {
+                "label": "Posts",
+                "valueKey": "posts",
+                "format": "number"
+              },
+              {
+                "label": "Focus",
+                "valueKey": "focus_score",
+                "format": "number"
+              },
+              {
+                "label": "Growth",
+                "valueKey": "growth_rate",
+                "format": "percent",
+                "decimals": 1
+              }
+            ]
+          }
+        },
+        {
+          "id": "block_chart_01",
+          "type": "line_chart",
+          "title": "월별 방문 추이",
+          "pageId": "page_home",
+          "sortOrder": 2,
+          "isVisible": true,
+          "config": {
+            "datasetId": "dataset_monthly_metrics",
+            "xKey": "month",
+            "yKeys": [
+              "visits"
+            ],
+            "showLegend": false,
+            "showGrid": true,
+            "height": 320,
+            "colorPreset": "teal"
+          }
+        },
+        {
+          "id": "block_table_01",
+          "type": "data_table",
+          "title": "기록 테이블",
+          "pageId": "page_home",
+          "sortOrder": 3,
+          "isVisible": true,
+          "config": {
+            "datasetId": "dataset_monthly_metrics",
+            "columns": [
+              {
+                "key": "month",
+                "label": "Month",
+                "type": "date"
+              },
+              {
+                "key": "visits",
+                "label": "Visits",
+                "type": "number"
+              },
+              {
+                "key": "posts",
+                "label": "Posts",
+                "type": "number"
+              },
+              {
+                "key": "focus_score",
+                "label": "Focus",
+                "type": "number"
+              }
+            ],
+            "pageSize": 10,
+            "showSearch": false,
+            "showPagination": false,
+            "mobileStyle": "cards"
+          }
+        }
+      ]
+    }
+  ],
+  "datasets": [
+    {
+      "id": "dataset_monthly_metrics",
+      "name": "Monthly Metrics",
+      "sourceType": "manual",
+      "schema": {
+        "columns": [
+          {
+            "key": "month",
+            "label": "Month",
+            "type": "date"
+          },
+          {
+            "key": "visits",
+            "label": "Visits",
+            "type": "number"
+          },
+          {
+            "key": "posts",
+            "label": "Posts",
+            "type": "number"
+          },
+          {
+            "key": "focus_score",
+            "label": "Focus Score",
+            "type": "number"
+          },
+          {
+            "key": "growth_rate",
+            "label": "Growth Rate",
+            "type": "number"
+          }
+        ]
+      },
+      "rows": [
+        {
+          "month": "2026-01-01",
+          "visits": 1200,
+          "posts": 8,
+          "focus_score": 72,
+          "growth_rate": 8.5
+        },
+        {
+          "month": "2026-02-01",
+          "visits": 1480,
+          "posts": 10,
+          "focus_score": 79,
+          "growth_rate": 12.3
+        },
+        {
+          "month": "2026-03-01",
+          "visits": 1730,
+          "posts": 11,
+          "focus_score": 84,
+          "growth_rate": 16.9
+        }
+      ]
+    }
+  ]
+}
